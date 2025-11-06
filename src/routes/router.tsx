@@ -1,16 +1,22 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { paths } from "./paths";
-import MainLayout from "@/components/layouts/MainLayout";
+import MainLayout from "@/components/Layouts/MainLayout";
 import Home from "@/components/pages/home/Home";
 import VaccineLibrary from "@/components/pages/VaccineLibrary";
 import VaccineDetail from "@/components/pages/VaccineDetail";
 import Chat from "@/components/pages/Chat";
 import Booking from "@/components/pages/Booking";
+import ProtectedRoute from "@/components/app/auth/ProtectedRoute";
+import PersistLogin from "@/components/app/auth/PersistLogin";
 
 const router = createBrowserRouter([
   {
     path: paths.root,
-    element: <MainLayout />,
+    element: (
+      <PersistLogin>
+        <MainLayout />
+      </PersistLogin>
+    ),
     children: [
       {
         index: true,
@@ -32,7 +38,11 @@ const router = createBrowserRouter([
       },
       {
         path: paths.booking,
-        element: <Booking />,
+        element: (
+          <ProtectedRoute>
+            <Booking />
+          </ProtectedRoute>
+        ),
       },
     ]
   },

@@ -78,7 +78,7 @@ const Chat = () => {
   return (
     <main className="bg-gray-50 flex flex-col py-8">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-4 md:px-8 py-6 flex-shrink-0">
+      <div className="bg-white border-b border-gray-200 px-4 md:px-8 py-6 shrink-0">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl font-bold text-gray-900 mb-2">VaxHub AI Assistant</h1>
           <p className="text-gray-600">Get instant answers about vaccines, health information, and appointment scheduling</p>
@@ -107,7 +107,7 @@ const Chat = () => {
           </div>
 
           {/* Input Area - Inside Messages Container */}
-          <div className="border-t border-gray-200 p-6 flex-shrink-0">
+          <div className="border-t border-gray-200 p-6 shrink-0">
             <div className="flex items-end gap-3">
               <button className="p-3 text-gray-500 hover:text-gray-700 transition-colors">
                 <Paperclip className="w-5 h-5" />
@@ -137,7 +137,7 @@ const Chat = () => {
         </div>
 
         {/* Suggested Questions - Side Panel */}
-        <div className="w-80 flex-shrink-0">
+        <div className="w-80 shrink-0">
           <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Suggested Questions</h3>
             <div className="space-y-3">

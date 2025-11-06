@@ -1,12 +1,16 @@
 import { Button } from "@/components/ui/button"
-import { Menu } from "lucide-react"
+import { Menu, User, LogOut } from "lucide-react"
 import { useState } from "react"
 import { Link } from "react-router-dom"
 import { useNavigationStore } from "@/store/navigationStore"
+import { useAuthStore } from "@/store/authStore"
+import { useAuthModalStore } from "@/store/authModalStore"
 
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false)
   const activeRoute = useNavigationStore((state) => state.activeRoute)
+  const { isAuthenticated, user } = useAuthStore()
+  const { openLoginModal, openRegisterModal, openLogoutModal } = useAuthModalStore()
 
   const navItems = [
   { label: "Trang chủ", href: "/" },
@@ -46,18 +50,39 @@ export default function NavBar() {
           ))}
         </div>
 
-        <div className="hidden md:flex gap-3">
-          <Link to="/signin">
-            <Button
-              variant="outline"
-              className="border-foreground/30 text-foreground hover:bg-foreground/10 bg-transparent rounded-full"
-            >
-              Sign In
-            </Button>
-          </Link>
-          <Link to="/signup">
-            <Button className="bg-accent text-accent-foreground hover:bg-accent/90 rounded-full">Sign Up</Button>
-          </Link>
+        <div className="hidden md:flex gap-3 items-center">
+          {isAuthenticated ? (
+            <>
+              <div className="flex items-center gap-2 text-foreground">
+                <User className="w-4 h-4" />
+                <span className="text-sm">{user?.email}</span>
+              </div>
+              <Button
+                onClick={openLogoutModal}
+                variant="outline"
+                className="border-foreground/30 text-foreground hover:bg-foreground/10 bg-transparent rounded-full flex items-center gap-2"
+              >
+                <LogOut className="w-4 h-4" />
+                Sign Out
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button
+                onClick={openLoginModal}
+                variant="outline"
+                className="border-foreground/30 text-foreground hover:bg-foreground/10 bg-transparent rounded-full"
+              >
+                Sign In
+              </Button>
+              <Button 
+                onClick={openRegisterModal}
+                className="bg-accent text-accent-foreground hover:bg-accent/90 rounded-full"
+              >
+                Sign Up
+              </Button>
+            </>
+          )}
         </div>
 
         {/* Mobile Menu Button */}
@@ -83,19 +108,38 @@ export default function NavBar() {
             </Link>
           ))}
           <div className="pt-4 border-t border-white/20 space-y-2">
-            <Link to="/signin" className="block w-full">
-              <Button
-                variant="outline"
-                className="w-full border-foreground/30 text-foreground hover:bg-foreground/10 bg-transparent rounded-full"
-              >
-                Sign In
-              </Button>
-            </Link>
-            <Link to="/signup" className="block w-full">
-              <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90 rounded-full">
-                Sign Up
-              </Button>
-            </Link>
+            {isAuthenticated ? (
+              <>
+                <div className="flex items-center gap-2 text-foreground p-2">
+                  <User className="w-4 h-4" />
+                  <span className="text-sm">{user?.email}</span>
+                </div>
+                <Button
+                  onClick={openLogoutModal}
+                  variant="outline"
+                  className="w-full border-foreground/30 text-foreground hover:bg-foreground/10 bg-transparent rounded-full flex items-center justify-center gap-2"
+                >
+                  <LogOut className="w-4 h-4" />
+                  Sign Out
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button
+                  onClick={openLoginModal}
+                  variant="outline"
+                  className="w-full border-foreground/30 text-foreground hover:bg-foreground/10 bg-transparent rounded-full"
+                >
+                  Sign In
+                </Button>
+                <Button 
+                  onClick={openRegisterModal}
+                  className="w-full bg-accent text-accent-foreground hover:bg-accent/90 rounded-full"
+                >
+                  Sign Up
+                </Button>
+              </>
+            )}
           </div>
         </div>
       )}

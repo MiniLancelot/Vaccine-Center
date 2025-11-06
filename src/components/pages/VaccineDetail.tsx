@@ -44,12 +44,12 @@ export default function VaccineDetailPage() {
       </div>
 
       {/* Hero Section - Adapted from Character Detail Reference */}
-      <div className="relative bg-gradient-to-b from-primary/5 to-white px-4 md:px-8 py-12">
+      <div className="relative bg-linear-to-br from-primary/5 to-white px-4 md:px-8 py-12">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-start mb-12">
             {/* Large Image - Left Side */}
             <div className="flex items-center justify-center order-2 md:order-1">
-              <div className="bg-gradient-to-br from-accent/10 to-primary/5 rounded-3xl p-8 w-full aspect-square flex items-center justify-center">
+              <div className="bg-linear-to-br from-accent/10 to-primary/5 rounded-3xl p-8 w-full aspect-square flex items-center justify-center">
                 <img
                   src={vaccine.image || "/placeholder.svg"}
                   alt={vaccine.name}
@@ -98,7 +98,7 @@ export default function VaccineDetailPage() {
       </div>
 
       {/* Key Information Grid */}
-      <div className="px-4 md:px-8 py-12 bg-gradient-to-r from-accent/5 to-primary/5">
+      <div className="px-4 md:px-8 py-12 bg-linear-to-r from-accent/5 to-primary/5">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-4 gap-6">
             <div className="p-6 bg-white rounded-2xl border-2 border-primary/10">
